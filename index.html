@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f43c91">
+<meta property="og:title" content="Surprise Pet Drop! — Fan-made prank">
+<meta property="og:description" content="A playful Adopt Me-inspired fan-made event mockup. No real pets or rewards are offered.">
+<title>Surprise Pet Drop! | Fan-made prank</title>
+<style>
+  :root{--pink:#f43c91;--pink2:#ff69ad;--purple:#8154d9;--ink:#28223c;--muted:#706a82;--green:#27bd54;--cream:#fffdfd}
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%;font-family:Inter,ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif;color:var(--ink)}
+  body{min-height:100vh;overflow-x:hidden;background:
+    radial-gradient(ellipse at 12% 18%,#fff3a9 0 5%,transparent 20%),
+    radial-gradient(ellipse at 88% 15%,#ffa6cf 0 8%,transparent 25%),
+    linear-gradient(155deg,#86dcff 0%,#9ce7d5 42%,#ffd0e4 100%);}
+  .sky{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
+  .cloud{position:absolute;width:230px;height:65px;border-radius:60px;background:#ffffff9c;filter:blur(1px)}
+  .cloud:before,.cloud:after{content:"";position:absolute;background:inherit;border-radius:50%}
+  .cloud:before{width:90px;height:90px;left:35px;top:-35px}.cloud:after{width:120px;height:110px;right:28px;top:-48px}
+  .c1{top:17%;left:-35px;transform:scale(.8)}.c2{top:32%;right:-60px;transform:scale(1.15)}.c3{bottom:9%;left:11%;transform:scale(.65)}
+  .hills{position:fixed;bottom:-90px;left:-10%;width:120%;height:230px;background:linear-gradient(165deg,#9edb82,#52bb83);border-radius:50% 50% 0 0;z-index:-1;box-shadow:0 -15px 0 #ffffff30}
+  .disclaimer{position:relative;z-index:2;text-align:center;background:#302544;color:#fff;padding:8px 12px;font-size:11px;letter-spacing:.09em;font-weight:800}
+  .topbar{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,48px);background:#ffffffd9;backdrop-filter:blur(12px);box-shadow:0 5px 22px #53306a16}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:1000;font-size:clamp(19px,3vw,28px);letter-spacing:-.04em;color:#f2388c;text-shadow:0 2px #ffd1e6}
+  .brand-mark{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#ff79bd,#ef318a);color:white;font-size:24px;box-shadow:0 4px 0 #c92872}
+  .top-actions{display:flex;align-items:center;gap:10px}
+  .pill{padding:10px 15px;border-radius:999px;background:#f2eaff;color:#6845b1;font-size:13px;font-weight:900}
+  .share{border:0;border-radius:999px;padding:11px 16px;background:#302544;color:white;font-weight:850;cursor:pointer;box-shadow:0 4px 0 #171222}
+  .layout{width:min(1120px,94vw);margin:clamp(25px,5vh,55px) auto 42px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:22px;align-items:stretch}
+  .side{display:flex;flex-direction:column;gap:12px}
+  .side-card{padding:18px 16px;border-radius:22px;background:#ffffffd9;box-shadow:0 8px 25px #45306b16}
+  .side-title{font-size:12px;letter-spacing:.12em;color:#8b819c;font-weight:1000;margin-bottom:14px}
+  .side-link{display:flex;align-items:center;gap:10px;padding:11px 9px;border-radius:13px;font-weight:850;color:#625a76;font-size:14px}
+  .side-link.active{background:#ffe5f2;color:#e52d86}
+  .event-chip{background:linear-gradient(145deg,#ff8cba,#ef4095);color:white;text-align:center;border-radius:22px;padding:18px 12px;box-shadow:0 7px 0 #cc347b}
+  .event-chip .emoji{font-size:40px}.event-chip strong{display:block;font-size:18px;margin:5px 0}.event-chip span{font-size:11px;font-weight:800;opacity:.9}
+  .main{min-width:0;background:#ffffffed;border:1px solid #ffffff;border-radius:28px;box-shadow:0 20px 55px #4b387533;overflow:hidden}
+  .hero{padding:clamp(22px,4vw,42px);background:linear-gradient(112deg,#ff4d9a,#ec32a5 60%,#ba63e8);color:white;position:relative;overflow:hidden}
+  .hero:after{content:"✦  ✧   ✦";position:absolute;right:16px;top:12px;font-size:40px;letter-spacing:18px;color:#ffffff70;transform:rotate(12deg)}
+  .eyebrow{display:inline-flex;align-items:center;gap:7px;background:#ffffff32;border:1px solid #ffffff55;border-radius:999px;padding:7px 12px;font-size:11px;font-weight:1000;letter-spacing:.12em}
+  .hero h1{font-size:clamp(35px,6vw,62px);line-height:.98;letter-spacing:-.055em;margin:20px 0 10px;text-shadow:0 4px 0 #b82778}
+  .hero p{margin:0;max-width:570px;font-size:clamp(14px,2vw,18px);line-height:1.5;color:#fff4fa;font-weight:650}
+  .content{padding:clamp(20px,4vw,38px)}
+  .offer-grid{display:grid;grid-template-columns: minmax(190px,.8fr) minmax(0,1.2fr);gap:22px;align-items:stretch}
+  .pet-scene{border-radius:22px;min-height:260px;background:radial-gradient(circle at 50% 38%,#ffffff 0 7%,transparent 8%),linear-gradient(145deg,#a5eaff,#c8f6e8 55%,#ffe1f1);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;border:1px solid #e8f8ff}
+  .pet-scene:before{content:"";position:absolute;width:240px;height:80px;border-radius:50%;background:#70c99b55;bottom:-30px}
+  .pet{position:relative;font-size:clamp(62px,8vw,105px);filter:drop-shadow(0 10px 5px #4d6b5730);animation:bob 3s ease-in-out infinite}
+  .pet:nth-child(2){font-size:68px;margin-left:-16px;animation-delay:-1s}.pet:nth-child(3){font-size:58px;margin-left:-16px;animation-delay:-2s}
+  @keyframes bob{0%,100%{transform:translateY(4px) rotate(-3deg)}50%{transform:translateY(-10px) rotate(3deg)}}
+  .offer-copy{display:flex;flex-direction:column;justify-content:center}
+  .offer-copy h2{margin:0 0 12px;font-size:clamp(27px,4vw,40px);letter-spacing:-.04em;color:#29223d}
+  .offer-copy p{font-size:16px;line-height:1.55;color:#6c657c;margin:0 0 18px}
+  .reward-row{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:20px}
+  .reward{border:1px solid #f2e5f0;background:#fff8fc;border-radius:14px;padding:10px 12px;font-size:13px;font-weight:850;color:#65566f}
+  .timer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 17px;border-radius:16px;background:#fff0f8;color:#de328a;margin-bottom:18px}
+  .timer-label{font-size:12px;font-weight:1000;letter-spacing:.08em}.time{font-size:clamp(19px,3vw,25px);font-variant-numeric:tabular-nums;font-weight:1000;letter-spacing:.04em}
+  .claim{width:100%;border:0;border-radius:17px;padding:18px 20px;background:linear-gradient(180deg,#45dc68,#20b84c);color:white;font-size:clamp(17px,2.5vw,22px);font-weight:1000;letter-spacing:-.02em;cursor:pointer;box-shadow:0 6px 0 #128537,0 10px 20px #20b84c33;transition:transform .15s,filter .15s}
+  .claim:hover{filter:brightness(1.04);transform:translateY(-2px)}.claim:active{transform:translateY(4px);box-shadow:0 2px 0 #128537}
+  .fineprint{font-size:11px;color:#9992a4;text-align:center;margin:12px 0 0}
+  .reveal{display:none;text-align:center;padding:45px 20px 35px;animation:pop .35s ease}
+  @keyframes pop{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+  .reveal-icon{font-size:76px}.reveal h2{color:#ee3d93;font-size:clamp(33px,6vw,52px);margin:10px 0}.reveal p{color:#686174;font-size:17px;line-height:1.5;max-width:480px;margin:0 auto 22px}
+  .again{border:0;border-radius:999px;background:#302544;color:#fff;padding:13px 20px;font-weight:900;cursor:pointer}
+  .footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 24px;background:#fff8fc;border-top:1px solid #f6eaf2;color:#91899b;font-size:11px;font-weight:700}
+  .confetti{position:fixed;top:-12px;width:9px;height:14px;z-index:10;pointer-events:none;animation:fall 2.3s linear forwards}
+  @keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.9}}
+  @media(max-width:760px){.layout{grid-template-columns:1fr;margin-top:20px}.side{display:grid;grid-template-columns:1fr 1fr}.side-card{display:none}.event-chip{display:flex;align-items:center;justify-content:center;gap:12px;padding:12px}.event-chip .emoji{font-size:30px}.event-chip strong{margin:0}.event-chip span{display:none}.offer-grid{grid-template-columns:1fr}.pet-scene{min-height:190px}.footer{flex-direction:column;text-align:center}.topbar{height:66px}}
+  @media(max-width:420px){.pill{display:none}.hero h1{font-size:37px}.content{padding:16px}.timer{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div><div class="hills"></div></div>
+<div class="disclaimer">FAN-MADE PRANK PAGE · NOT AN OFFICIAL ROBLOX OR ADOPT ME WEBSITE · NO REAL REWARDS</div>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">🐾</span><span>ADOPT ME! <small style="font-size:10px;color:#8e70ad;letter-spacing:.08em;vertical-align:middle">FAN PAGE</small></span></div>
+  <div class="top-actions"><span class="pill">✨ COMMUNITY EVENT</span><button class="share" id="shareBtn" type="button">↗ Share page</button></div>
+</header>
+<div class="layout">
+  <aside class="side">
+    <div class="side-card">
+      <div class="side-title">QUICK MENU</div>
+      <div class="side-link active">🏠 &nbsp; Event home</div>
+      <div class="side-link">🐾 &nbsp; Pet showcase</div>
+      <div class="side-link">🎉 &nbsp; Updates</div>
+      <div class="side-link">⭐ &nbsp; Favorites</div>
+    </div>
+    <div class="event-chip"><div class="emoji">🎊</div><div><strong>Pet Party!</strong><span>JUST FOR FUN</span></div></div>
+  </aside>
+  <main class="main">
+    <section class="hero">
+      <span class="eyebrow">✦ LIMITED-TIME FAN EVENT</span>
+      <h1>A little surprise<br>is waiting…</h1>
+      <p>A playful community-made pet drop mockup. Check out the surprise below!</p>
+    </section>
+    <section class="content" id="offer">
+      <div class="offer-grid">
+        <div class="pet-scene" aria-label="Cute cartoon pet emojis"><span class="pet">🦄</span><span class="pet">🐒</span><span class="pet">🐶</span></div>
+        <div class="offer-copy">
+          <h2>🎁 FREE PET DROP!</h2>
+          <p>Our pretend event is bringing a few adorable pets to the party. Tap below to reveal the surprise. This is a fan-made joke page, not a real in-game reward.</p>
+          <div class="reward-row"><span class="reward">🦄 Fantasy friend</span><span class="reward">🐒 Tiny buddy</span><span class="reward">🐶 Good pup</span></div>
+          <div class="timer"><span class="timer-label">⏰ PRETEND EVENT ENDS IN</span><span class="time" id="timer">23:59:59</span></div>
+          <button class="claim" id="claimBtn" type="button">🎁 Reveal my surprise <span aria-hidden="true">➜</span></button>
+          <p class="fineprint">No sign-in, downloads, codes, or personal information required.</p>
+        </div>
+      </div>
+    </section>
+    <section class="reveal" id="reveal" aria-live="polite">
+      <div class="reveal-icon">😂🐒💀</div>
+      <h2>YOU GOT PRANKED!</h2>
+      <p>There are no free pets here — just a harmless little joke. Go tell your friend they got bamboozled. 😭</p>
+      <button class="again" id="againBtn" type="button">↻ See the announcement again</button>
+    </section>
+    <footer class="footer"><span>FAN-MADE MOCKUP · FOR A FRIENDLY JOKE</span><span>Not affiliated with Roblox or Adopt Me.</span></footer>
+  </main>
+</div>
+<script>
+  let seconds = 86399;
+  const timer = document.getElementById('timer');
+  function tick(){
+    const h=String(Math.floor(seconds/3600)).padStart(2,'0');
+    const m=String(Math.floor((seconds%3600)/60)).padStart(2,'0');
+    const s=String(seconds%60).padStart(2,'0');
+    timer.textContent=`${h}:${m}:${s}`;
+    seconds = seconds > 0 ? seconds-1 : 86399;
+  }
+  tick(); setInterval(tick,1000);
+
+  function confetti(){
+    const colors=['#ff4c9a','#ffd34f','#55d9a1','#8b70ed','#62cfff'];
+    for(let i=0;i<65;i++){
+      const piece=document.createElement('i'); piece.className='confetti';
+      piece.style.left=Math.random()*100+'vw';
+      piece.style.background=colors[i%colors.length];
+      piece.style.animationDelay=(Math.random()*.55)+'s';
+      piece.style.transform=`rotate(${Math.random()*180}deg)`;
+      document.body.appendChild(piece); setTimeout(()=>piece.remove(),3000);
+    }
+  }
+  document.getElementById('claimBtn').addEventListener('click',()=>{
+    document.getElementById('offer').style.display='none';
+    document.getElementById('reveal').style.display='block';
+    confetti();
+  });
+  document.getElementById('againBtn').addEventListener('click',()=>{
+    document.getElementById('reveal').style.display='none';
+    document.getElementById('offer').style.display='block';
+  });
+  document.getElementById('shareBtn').addEventListener('click',async()=>{
+    const data={title:document.title,text:'Check out this fan-made pet surprise prank!',url:location.href};
+    try{
+      if(navigator.share && location.protocol!=='file:') await navigator.share(data);
+      else if(location.protocol!=='file:' && navigator.clipboard?.writeText){await navigator.clipboard.writeText(location.href);alert('Page link copied!');}
+      else alert('After publishing this page online, use the Share button to copy its public link.');
+    }catch(e){ if(e.name!=='AbortError') alert('Copy the website address from your browser after publishing it.'); }
+  });
+</script>
+</body>
+</html>
